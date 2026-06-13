@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Segurança Alimentar & Saúde do Agricultor</title>
+    <style>
+        /* --- Configurações Gerais e Paleta de Cores --- */
+        :root {
+            --primary: #2c6e49;       /* Verde folha escuro */
+            --secondary: #4c956c;     /* Verde médio */
+            --accent: #a3b18a;        /* Verde claro/oliva */
+            --dark: #1c2a22;          /* Quase preto/terra escuro */
+            --light: #fefee3;         /* Off-white de fundo */
+            --white: #ffffff;
+            --gray: #f4f6f4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* --- Header / Menu --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.4rem;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Botão Mobile */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--dark);
+            border-radius: 2px;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* --- Seções de Conteúdo --- */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--secondary);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Cards de Segurança Alimentar */
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            border-top: 4px solid var(--secondary);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* Riscos do Campo (Timeline/Lista Moderna) */
+        .bg-gray {
+            background-color: var(--gray);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+
+        .risks-list {
+            list-style: none;
+        }
+
+        .risk-item {
+            background: var(--white);
+            margin-bottom: 15px;
+            padding: 20px;
+            border-radius: 6px;
+            border-left: 5px solid #d9534f; /* Toque de alerta para riscos */
+        }
+
+        .risk-item h4 {
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        /* Bloco de Destaque (Quote) */
+        .highlight-box {
+            background-color: var(--white);
+            border-left: 6px solid var(--primary);
+            padding: 30px;
+            margin: 40px 0;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .highlight-box blockquote {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* Tabela Responsiva */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 18px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: var(--gray);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        footer p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsividade (Media Queries) --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                padding: 20px;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                gap: 15px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            th, td {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">SustentaTerra</div>
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="nav-list">
+                <li><a href="#seguranca">Segurança Alimentar</a></li>
+                <li><a href="#saude">Saúde do Agricultor</a></li>
+                <li><a href="#cruzamento">O Cruzamento</a></li>
+                <li><a href="#futuro">Caminhos para o Futuro</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Segurança Alimentar e Saúde do Agricultor</h1>
+        <p>Dois pilares interdependentes que sustentam o bem-estar da sociedade e a sustentabilidade do planeta.</p>
+    </section>
+
+    <section class="container" id="seguranca">
+        <h2 class="section-title">O que é Segurança Alimentar?</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 30px;">
+            Existe quando todas as pessoas têm acesso físico, social e econômico permanente a alimentos seguros, nutritivos e em quantidade suficiente. Ela se baseia em quatro eixos principais:
+        </p>
+        
+        <div class="grid-4">
+            <div class="card">
+                <h3>Disponibilidade</h3>
+                <p>A produção constante de alimentos em quantidade adequada para suprir a demanda de todos.</p>
+            </div>
+            <div class="card">
+                <h3>Acesso</h3>
+                <p>A capacidade financeira e física das populações de adquirir e ter comida à disposição.</p>
+            </div>
+            <div class="card">
+                <h3>Utilização</h3>
+                <p>O aproveitamento biológico dos nutrientes, intimamente ligado à água potável, saneamento e saúde.</p>
+            </div>
+            <div class="card">
+                <h3>Estabilidade</h3>
+                <p>A garantia de que o acesso e a disponibilidade não serão afetados por crises econômicas ou climáticas.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-gray" id="saude">
+        <div class="container">
+            <h2 class="section-title">A Saúde do Agricultor: O Motor da Produção</h2>
+            
+            <div class="grid-2">
+                <div>
+                    <p style="margin-bottom: 20px;">O agricultor é o agente principal da segurança alimentar. No entanto, o trabalho no campo impõe uma série de desafios físicos e psicológicos que, se negligenciados, colocam em risco toda a cadeia produtiva.</p>
+                    <p>Cuidar de quem planta é o primeiro passo para garantir a qualidade de quem consome.</p>
+                </div>
+                
+                <ul class="risks-list">
+                    <li class="risk-item">
+                        <h4>Exposição a Defensivos Agrícolas</h4>
+                        <p>O manuseio incorreto sem o devido EPI pode causar intoxicações agudas e doenças crônicas.</p>
+                    </li>
+                    <li class="risk-item">
+                        <h4>Desgaste Físico e Ergonômico</h4>
+                        <p>Longas jornadas sob o sol, movimentos repetitivos e peso excessivo geram lesões graves.</p>
+                    </li>
+                    <li class="risk-item">
+                        <h4>Riscos Climáticos</h4>
+                        <p>Exposição prolongada à radiação solar aumenta o risco de câncer de pele e desidratação.</p>
+                    </li>
+                    <li class="risk-item">
+                        <h4>Saúde Mental</h4>
+                        <p>Pressão por produtividade, clima imprevisível e endividamento geram alto estresse e ansiedade.</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" id="cruzamento">
+        <h2 class="section-title">O Cruzamento entre Saúde e Segurança Alimentar</h2>
+        
+        <div class="highlight-box">
+            <blockquote>"Trabalhador saudável, alimento seguro"</blockquote>
+            <p>Um agricultor bem treinado, que trabalha em condições seguras e utiliza técnicas agrícolas sustentáveis (como o manejo integrado de pragas ou a agroecologia), reduz o uso de insumos químicos nocivos. Isso resulta em alimentos mais limpos e com menor índice de resíduos tóxicos para o consumidor final.</p>
+        </div>
+
+        <p style="margin-top: 20px;">Por outro lado, quando o agricultor adoece ou carece de recursos, a produtividade cai, a vulnerabilidade social da família rural aumenta e a oferta de alimentos locais pode ser comprometida, afetando diretamente a segurança alimentar das cidades.</p>
+    </section>
+
+    <section class="bg-gray" id="futuro">
+        <div class="container">
+            <h2 class="section-title">Caminhos para o Futuro</h2>
+            <p style="text-align: center; margin-bottom: 30px;">Ações integradas necessárias para garantir a mesa farta e a integridade do homem do campo:</p>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Linha de Ação</th>
+                            <th>Medidas Práticas</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <strong><td>Capacitação e EPIs</td></strong>
+                            <td>Incentivar o uso correto de proteções e treinar o produtor para manusear tecnologias de forma segura.</td>
+                        </tr>
+                        <tr>
+                            <strong><td>Transição Agroecológica</td></strong>
+                            <td>Estimular práticas que diminuam a dependência de insumos químicos, protegendo o solo, o agricultor e o consumidor.</td>
+                        </tr>
+                        <tr>
+                            <strong><td>Acesso à Saúde Rural</td></strong>
+                            <td>Fortalecer postos de saúde no campo com atendimento especializado em doenças ocupacionais rurais.</td>
+                        </tr>
+                        <tr>
+                            <strong><td>Valorização Econômica</td></strong>
+                            <td>Garantir preços justos aos pequenos e médios produtores para reduzir a vulnerabilidade socioeconômica.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container" style="padding: 0;">
+            <p>A verdadeira segurança alimentar começa na terra, preservando a vida e o bem-estar de quem dedica a sua jornada a alimentar o mundo.</p>
+            <p style="margin-top: 20px; font-size: 0.8rem;">&copy; 2026 SustentaTerra. Desenvolvimento focado em Sustentabilidade.</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-list');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Fecha o menu ao clicar em qualquer link (útil no mobile)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
